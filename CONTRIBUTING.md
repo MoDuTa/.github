@@ -64,3 +64,13 @@ chore(release): develop 변경사항 배포 반영
 - https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/configuring-commit-squashing-for-pull-requests
 - https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs
 - https://docs.astral.sh/uv/guides/integration/github/
+
+## 이번 규칙 전환의 반영 순서
+
+1. 공통 규칙 PR MoDuTa/.github#1을 승인·머지합니다
+2. 각 서비스의 협업 규칙 PR을 승인·머지합니다
+3. 서비스 develop에 반영한 설정은 정규 develop → main PR로 배포 브랜치에도 반영합니다
+
+전환 PR은 검토 중인 공통 규칙의 커밋 고정 링크를 사용합니다. 기존 main의 WBS 필수 안내와 혼동하지 않도록, 해당 전환 PR에는 Conventional Commits 제목과 WBS 선택 정책을 적용합니다. 다른 미전환 브랜치의 검사는 자동으로 변경되지 않습니다
+
+사람의 승인과 기존 보호 규칙을 우회하여 순서를 맞추지 않습니다
