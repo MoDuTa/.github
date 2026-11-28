@@ -7,8 +7,11 @@
 - 공통 문서 저장소 .github는 main으로 PR을 엽니다
 - 브랜치는 feat/login, fix/12-return-status처럼 목적을 드러내며, 자동화 작업은 codex/ 접두사를 사용할 수 있습니다
 - WBS 번호를 브랜치·커밋·PR 제목에 강제하지 않습니다. 필요한 WBS/Jira 링크는 이슈 또는 PR 본문에 적습니다
-- 작업 PR 본문에 Closes #12처럼 이슈를 연결합니다. 다른 저장소의 이슈는 Closes MoDuTa/backend#12처럼 명시합니다
-- main 반영 PR은 이미 완료된 이슈를 중복 종료하지 않도록 필요한 경우 Refs #12를 사용합니다
+- 현재 서비스 저장소의 기본 브랜치는 develop이고, 공통 문서 저장소의 기본 브랜치는 main입니다
+- PR을 해당 저장소의 기본 브랜치로 머지할 때 Closes #12가 이슈를 자동 종료합니다. 다른 저장소 이슈는 Closes MoDuTa/backend#12처럼 명시합니다
+- 기본 브랜치가 아닌 곳으로 보내는 PR에서는 Refs #12 또는 이슈 URL로 관련 작업을 표시합니다. 자동 종료는 기대하지 말고, 기본 브랜치에 반영하는 PR에 Closes를 적거나 담당자가 완료를 확인한 뒤 수동 종료합니다
+- 기본 브랜치가 나중에 main으로 바뀌면 develop 작업 PR에는 Refs를, main 배포 PR에는 완료된 이슈의 Closes 목록을 적습니다
+- 현재 develop에서 이미 종료된 이슈를 main 배포 PR에서 다시 종료할 필요는 없습니다
 
 ## PR 제목과 커밋
 
@@ -22,7 +25,7 @@ chore(release): develop 변경사항 배포 반영
 ```
 
 - 종류: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert, infra
-- 선택적 scope와 호환성을 깨는 변경 표시 !를 지원합니다. 설명은 한글·영문 모두 허용합니다
+- 선택적 scope와 호환성을 깨는 변경 표시 !를 지원합니다. scope는 공백 없는 모듈 이름이며 한글·영문 모두 허용합니다. 타입은 소문자를 권장하되 대소문자 구분 없이 검사합니다. 예: fix(대여): 반납 수정, FIX: 오류 수정
 - 작업 중 커밋 메시지는 이해하기 쉽게 작성하며, 모든 중간 커밋에 형식 검사를 강제하지 않습니다
 - Squash merge의 최종 커밋 제목은 PR 제목을 사용합니다. 머지 시에도 이 형식을 유지합니다
 - 기존 [Add]_WBS/요약, [Feat]_WBS/요약, [#이슈번호] 제목 형식은 신규 PR에 사용하지 않습니다
@@ -33,10 +36,12 @@ chore(release): develop 변경사항 배포 반영
 - GitHub 기본 보호 규칙으로 작성자를 제외한 승인 권한이 있는 리뷰어 1명 이상의 승인을 받습니다
 - 새 변경사항을 push하면 기존 승인을 해제하고 다시 리뷰받습니다
 - 승인 대기를 별도 Actions 실패로 표시하지 않습니다
-- 리뷰 대화를 해결하고 필수 검사를 통과한 뒤 Squash merge합니다
+- 리뷰 대화를 해결하고 필수 검사를 통과한 뒤 작업 PR → develop은 Squash merge합니다. 공통 문서 저장소의 작업 PR → main도 Squash merge합니다
 - CodeRabbit은 보조 리뷰어입니다. 자동 리뷰가 사람의 승인을 대체하지 않습니다
 - PR 작성자는 리뷰어를 지정하고 팀 채널에 PR 링크와 요청사항을 공유합니다
-- 장기간 유지하는 develop → main을 Squash한 뒤에는 브랜치 이력이 달라질 수 있으므로 다음 배포 전에 차이와 충돌을 확인합니다. 임의의 강제 push로 해결하지 않습니다
+- 서비스의 develop → main 배포 PR은 Merge commit으로 합쳐 공통 조상을 보존합니다. 배포 PR에는 Squash를 사용하지 않습니다
+- 저장소 보호 규칙은 develop에 Squash만, 서비스 main에 Merge commit만 허용합니다. 공통 문서 저장소 .github의 main은 Squash를 유지합니다
+- 배포 전에 diff와 충돌을 확인하며 임의의 강제 push로 이력을 맞추지 않습니다
 
 ## 자동 검사의 역할
 
@@ -73,4 +78,4 @@ chore(release): develop 변경사항 배포 반영
 
 전환 PR은 검토 중인 공통 규칙의 커밋 고정 링크를 사용합니다. 기존 main의 WBS 필수 안내와 혼동하지 않도록, 해당 전환 PR에는 Conventional Commits 제목과 WBS 선택 정책을 적용합니다. 다른 미전환 브랜치의 검사는 자동으로 변경되지 않습니다
 
-사람의 승인과 기존 보호 규칙을 우회하여 순서를 맞추지 않습니다
+일상적인 개발·배포에서는 사람의 승인과 보호 규칙을 유지합니다

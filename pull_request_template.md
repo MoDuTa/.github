@@ -5,7 +5,7 @@
 
 ## 관련 이슈
 
-<!-- 작업 PR: Closes #12 / 배포 PR: Refs #12 / WBS·Jira 링크는 필요할 때 추가 -->
+<!-- 기본 브랜치 대상 PR: Closes #12 / 다른 브랜치: Refs #12 또는 이슈 URL. WBS·Jira 링크는 선택 사항 -->
 
 ## 검증 결과
 
