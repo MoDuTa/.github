@@ -1,3 +1,3 @@
-# gonggongpublic 공통 협업 템플릿
+# MoDuTa 공통 협업 규칙
 
-이슈, 브랜치, 커밋 및 PR 작성 규칙은 [CONTRIBUTING.md](CONTRIBUTING.md)에서 확인하세요.
+[협업 가이드](CONTRIBUTING.md)와 공통 이슈·PR 템플릿을 관리합니다
